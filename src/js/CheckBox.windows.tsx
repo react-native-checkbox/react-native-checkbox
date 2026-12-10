@@ -7,12 +7,7 @@
 'use strict';
 
 import React from 'react';
-import {
-  StyleSheet,
-  ViewProps,
-  NativeMethods,
-  NativeSyntheticEvent,
-} from 'react-native';
+import {StyleSheet, ViewProps, NativeSyntheticEvent, View} from 'react-native';
 import RNCCheckboxNativeComponent from './RNCCheckboxNativeComponent';
 // @ts-ignore setAndForwardRef type does not exist in @types/react-native
 import setAndForwardRef from './setAndForwardRef';
@@ -23,7 +18,7 @@ type CheckBoxEvent = NativeSyntheticEvent<
   }>
 >;
 
-type CheckBoxNativeType = NativeMethods;
+type CheckBoxNativeType = React.ElementRef<typeof View>;
 
 export type Props = Readonly<
   ViewProps & {
@@ -146,7 +141,7 @@ const styles = StyleSheet.create({
 /**
  * Can't use CheckBoxNativeType because it has different props
  */
-type CheckBoxType = NativeMethods;
+type CheckBoxType = React.ElementRef<typeof View>;
 
 const CheckBoxWithRef = React.forwardRef(function CheckBoxWithRef(
   props: Props,

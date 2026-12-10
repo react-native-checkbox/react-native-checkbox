@@ -13,8 +13,8 @@ import {
   StyleSheet,
   processColor,
   ViewProps,
-  NativeMethods,
   NativeSyntheticEvent,
+  View,
 } from 'react-native';
 // @ts-ignore setAndForwardRef type does not exist in @types/react-native
 import setAndForwardRef from './setAndForwardRef';
@@ -61,7 +61,7 @@ type NativeProps = Readonly<
   }
 >;
 
-type CheckBoxNativeType = NativeMethods;
+type CheckBoxNativeType = React.ElementRef<typeof View>;
 
 export type Props = Readonly<
   CommonProps & {
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
 /**
  * Can't use CheckBoxNativeType because it has different props
  */
-type CheckBoxType = NativeMethods;
+type CheckBoxType = React.ElementRef<typeof View>;
 
 const CheckBoxWithRef = React.forwardRef(function CheckBoxWithRef(
   props: Props,
