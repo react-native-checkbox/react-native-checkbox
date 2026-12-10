@@ -1,24 +1,5 @@
 
-buildscript {
-    repositories {
-        google()
-        mavenCentral()
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:3.4.2'
-    }
-}
-
 apply plugin: 'com.android.library'
-
-def getExtOrDefault(name) {
-    return rootProject.ext.has(name) ? rootProject.ext.get(name) : project.properties['ReactNativeCheckBox_' + name]
-}
-
-def getExtOrIntegerDefault(name) {
-    return rootProject.ext.has(name) ? rootProject.ext.get(name) : (project.properties['ReactNativeCheckBox_' + name]).toInteger()
-}
 
 def isNewArchitectureEnabled() {
   // To opt-in for the New Architecture, you can either:
@@ -26,6 +7,21 @@ def isNewArchitectureEnabled() {
   // - Invoke gradle with `-PnewArchEnabled=true` or `--project-prop newArchEnabled=true`
   // - Set an environment variable `ORG_GRADLE_PROJECT_newArchEnabled=true`
   return project.hasProperty("newArchEnabled") && project.newArchEnabled == "true"
+}
+
+if (isNewArchitectureEnabled()) {
+    // Runs RN codegen (schema + C++/Java artifacts for RNCCheckboxSpec, read from codegenConfig.jsSrcsDir).
+    // Without it autolinking skips `react_codegen_RNCCheckboxSpec` and CMake fails with
+    // "RNCCheckboxSpec.h file not found".
+    apply plugin: "com.facebook.react"
+}
+
+def getExtOrDefault(name) {
+    return rootProject.ext.has(name) ? rootProject.ext.get(name) : project.properties['ReactNativeCheckBox_' + name]
+}
+
+def getExtOrIntegerDefault(name) {
+    return rootProject.ext.has(name) ? rootProject.ext.get(name) : (project.properties['ReactNativeCheckBox_' + name]).toInteger()
 }
 
 def supportsNamespace() {
@@ -52,6 +48,11 @@ android {
         minSdkVersion getExtOrIntegerDefault('minSdkVersion')
         targetSdkVersion getExtOrIntegerDefault('targetSdkVersion')
         buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
+    }
+
+    buildFeatures {
+        // AGP 9 disables BuildConfig by default; buildConfigField below needs it
+        buildConfig true
     }
 
     lintOptions {

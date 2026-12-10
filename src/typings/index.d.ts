@@ -1,14 +1,16 @@
-import {Component} from 'react';
-import {NativeMethods} from 'react-native';
-import {Props as AndroidProps} from '../dist/js/CheckBox.android';
-import {Props as IOSProps} from '../dist/js/CheckBox.ios';
-import {Props as WindowsProps} from '../dist/js/CheckBox.windows';
+import type {ElementRef, ForwardRefExoticComponent, RefAttributes} from 'react';
+import type {View} from 'react-native';
+import type {Props as AndroidProps} from '../dist/js/CheckBox.android';
+import type {Props as IOSProps} from '../dist/js/CheckBox.ios';
+import type {Props as WindowsProps} from '../dist/js/CheckBox.windows';
 
-type Constructor<T> = new (...args: any[]) => T;
+export type CheckBoxProps = AndroidProps & IOSProps & WindowsProps;
 
-type CheckBoxProps = AndroidProps & IOSProps & WindowsProps;
+/** Instance type exposed through `ref` (a host view instance). */
+type CheckBox = ElementRef<typeof View>;
 
-declare class CheckBoxComponent extends Component<CheckBoxProps> {}
-declare const CheckBoxBase: Constructor<NativeMethods> &
-  typeof CheckBoxComponent;
-export default class CheckBox extends CheckBoxBase {}
+declare const CheckBox: ForwardRefExoticComponent<
+  CheckBoxProps & RefAttributes<CheckBox>
+>;
+
+export default CheckBox;

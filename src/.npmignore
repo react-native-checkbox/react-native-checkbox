@@ -1,6 +1,7 @@
 # JS
+# `js/` must be published: it is the codegenConfig.jsSrcsDir (spec sources read by RN codegen)
 node_modules
-js
+js/__test__
 
 # Config files
 .npmignore

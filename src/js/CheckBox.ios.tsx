@@ -10,13 +10,7 @@
 
 import nullthrows from 'nullthrows';
 import React from 'react';
-import {
-  StyleSheet,
-  ViewProps,
-  NativeMethods,
-  NativeSyntheticEvent,
-  View,
-} from 'react-native';
+import {StyleSheet, ViewProps, NativeSyntheticEvent, View} from 'react-native';
 import IOSCheckBoxNativeComponent from './IOSCheckBoxNativeComponent';
 // @ts-ignore setAndForwardRef type does not exist in @types/react-native
 import setAndForwardRef from './setAndForwardRef';
@@ -65,7 +59,7 @@ type CommonProps = Readonly<
   }
 >;
 
-type CheckBoxNativeType = NativeMethods;
+type CheckBoxNativeType = React.ElementRef<typeof View>;
 
 type BoxType = 'circle' | 'square';
 type AnimationType =
@@ -163,7 +157,7 @@ const styles = StyleSheet.create({
 /**
  * Can't use CheckBoxNativeType because it has different props
  */
-type CheckBoxType = NativeMethods;
+type CheckBoxType = React.ElementRef<typeof View>;
 
 const CheckBoxWithRef = React.forwardRef(function CheckBoxWithRef(
   props: Props,
